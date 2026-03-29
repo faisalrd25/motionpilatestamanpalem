@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motion Pilates Taman Palem</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0fb9b1,#10ac84);
+}
+
+.header {
+  padding: 20px;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.hero {
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero h1 {
+  margin: 5px 0;
+  font-size: 28px;
+}
+
+.badge {
+  background: #feca57;
+  color: black;
+  padding: 15px;
+  border-radius: 12px;
+  font-weight: bold;
+  margin: 15px auto;
+  width: 85%;
+}
+
+.form-box {
+  background: white;
+  margin: 20px;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h3 { margin-top: 0; }
+label { font-size: 13px; }
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 5px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #10ac84;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #079c74; }
+
+.footer {
+  background: #f1f1f1;
+  padding: 20px;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* MODAL PREMIUM */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  width: 80%;
+  max-width: 320px;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-content h2 {
+  margin: 0;
+  color: #10ac84;
+}
+
+.modal-content p {
+  font-size: 14px;
+}
+
+.modal-content button {
+  margin-top: 15px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px);} 
+  to { opacity: 1; transform: translateY(0);} 
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Motion Pilates Taman Palem</div>
+
+<div class="hero">
+  <h1>Find Your Balance In Every Motion</h1>
+  <p>Coba Pilates Sekarang</p>
+  <div class="badge">Join Membership Sekarang</div>
+</div>
+
+<div class="form-box">
+  <h3>Form Pendaftaran</h3>
+
+  <form id="form">
+    <label>Nama</label>
+    <input type="text" id="nama" required>
+
+    <label>Nomor WhatsApp</label>
+    <input type="text" id="hp" required>
+
+    <label>Kategori Kelas</label>
+    <select id="kategori" required>
+      <option value="">Pilih Kelas</option>
+      <option>Trial Class</option>
+      <option>Private Class</option>
+      <option>Group Class - 3 Bulan</option>
+      <option>Group Class - 6 Bulan</option>
+      <option>Group Class - 12 Bulan</option>
+    </select>
+
+    <label>Preferensi Waktu</label>
+    <select id="waktu">
+      <option>Pagi</option>
+      <option>Siang</option>
+      <option>Malam</option>
+    </select>
+
+    <button type="submit">Daftar Sekarang</button>
+  </form>
+</div>
+
+<div class="footer">
+  Rukan Sedayu Business Park Blok G5 No. 22, RT.2/RW.7, Cengkareng Bar., Kecamatan Cengkareng, Kota Jakarta Barat, Daerah Khusus Ibukota Jakarta 11730<br>
+  Open Daily 07:00 - 20:00
+</div>
+
+<!-- MODAL HTML -->
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <h2>Terima Kasih 🙌</h2>
+    <p>Fitness Consultant kami akan segera menghubungi Anda.</p>
+    <button onclick="closeModal()">Tutup</button>
+  </div>
+</div>
+
+<script>
+const BOT_TOKEN = "8729131576:AAE6ppU6M8G_EQlm7VnwpUgIIoL0b_9ekFM";
+const CHAT_ID = "1078047742";
+
+function showModal(){
+  document.getElementById("successModal").style.display = "flex";
+}
+
+function closeModal(){
+  document.getElementById("successModal").style.display = "none";
+}
+
+document.getElementById("form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  let nama = document.getElementById("nama").value;
+  let hp = document.getElementById("hp").value;
+  let kategori = document.getElementById("kategori").value;
+  let waktu = document.getElementById("waktu").value;
+
+  showModal();
+
+  let pesan = `📥 DATA LEAD BARU\n\nNama: ${nama}\nHP: ${hp}\nKelas: ${kategori}\nWaktu: ${waktu}`;
+
+  fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      chat_id: CHAT_ID,
+      text: pesan
+    })
+  }).catch(() => {
+    console.log("Gagal kirim ke Telegram");
+  });
+});
+</script>
+
+</body>
+</html>
